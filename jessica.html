@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="best.png">
+        </div>
+
+        <ul class="menu">
+            <li><img src="h.png">Overview</li>
+            <button> <img src="p.png"> Patients</button>
+            <li><img src="s.png">Schedule</li>
+            <li><img src="m.png">Message</li>
+            <li><img src="t.png">Transactions</li>
+
+            <div class="nav-profile">
+                <img src="bests.png">
+                <div class="text">
+                    <h4>Dr. Jose Simmons</h4>
+                    <p>General Practitioner</p>
+                </div>
+                <img src="stt.png">
+                <img src="dots.png">
+            </div>
+        </ul>
+    </div>
+
+
+    <!-- Main Layout -->
+    <div class="container">
+        <!-- LEFT SIDEBAR -->
+        <div class="slidebar">
+            <div class="patient-list" id="patientList">
+                <div class="slidebar-header">
+                    <h3>Patients</h3>
+                    <img src="sea.png">
+                </div>
+
+                <div class="patient-item active">
+                    <img src="jassica.png">
+                    <div class="patient-info">
+                        <h4>Jassica Tylor</h4>
+                        <p>Female, 28</p>
+                        <div class="dot"><img src="linedot.png"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- CENTER -->
+        <div class="bp-rightss">
+            <h2>Diagnostic History</h2>
+
+            <div class="content">
+                <h3>Blood Pressure</h3>
+                <p>Last 6 months<i class="fa-solid fa-angle-down"></i></p>
+                <canvas id="bpChart"></canvas>
+            </div>
+        </div>
+
+
+        <div class="bp-left">
+            <h4 class="systolic">Systolic</h4>
+            <h2>160</h2>
+            <p><i class="fa-solid fa-caret-up"></i>Higher than Average</p>
+            <hr class="divider">
+            <h4 class="diasto">Diastolic</h4>
+            <h2>78</h2>
+            <p><i class="fa-solid fa-caret-down"></i>Lower than Average</p>
+        </div>
+
+        <div class="right-sidebar">
+
+            <div class="profile-card">
+
+                <img src="jassica.png" alt="profile" class="profile-main-img">
+
+                <div class="profile-details">
+                    <h2>Jessica Taylor</h2>
+
+                    <div class="info">
+                        <img src="dd.png" class="icon">
+                        <div class="card-info">
+                            <p>Date of Birth</p>
+                            <span>August 23, 1996</span>
+                        </div>
+                    </div>
+
+                    <div class="info">
+                        <img src="g.png" class="icon">
+                        <div class="card-info">
+                            <p>Gender</p>
+                            <span>Female</span>
+                        </div>
+                    </div>
+
+                    <div class="info">
+                        <img src="ci.png" class="icon">
+                        <div class="card-info">
+                            <p>Contact Info</p>
+                            <span>(415) 555-1234</span>
+                        </div>
+                    </div>
+
+                    <div class="info">
+                        <img src="ci.png" class="icon">
+                        <div class="card-info">
+                            <p>Emergency Contact</p>
+                            <span>(415) 555-5678</span>
+                        </div>
+                    </div>
+
+                    <div class="info">
+                        <img src="ip.png" class="icon">
+                        <div class="card-info">
+                            <p>Insurance Provider</p>
+                            <span>Sunrise Health Assurance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="show-btn">Show All Information</button>
+
+            </div>
+        </div>
+
+        <!-- Lab Results -->
+        <div class="diagnostic-box">
+
+            <div class="labresult">
+
+                <h3>Lab Results</h3>
+
+                <div class="lab-table">
+                    <div class="lab-row">
+                        <span>Blood Tests</span>
+                        <img src="dl.png" alt="download">
+                    </div>
+
+                    <div class="lab-row">
+                        <span>CT Scans</span>
+                        <img src="dl.png" alt="download">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="cards">
+        <div class="card-green">
+            <img src="bp.png">
+            <p>Respiratory Rate</p>
+            <h2>20 bpm</h2>
+            <span>Normal</span>
+        </div>
+
+        <div class="card-orange">
+            <img src="tt.png">
+            <p>Temperature</p>
+            <h2>98.6°F</h2>
+            <span>Normal</span>
+        </div>
+
+        <div class="card-pink">
+            <img src="hh.png">
+            <p>Heart Rate</p>
+            <h2>78 bpm</h2>
+            <span>Lower than Average</span>
+        </div>
+    </div>
+
+    <div class="bp-box">
+        <!-- Diagnostic List -->
+        <div class="diagnostic">
+            <h2>Diagnostic List</h2>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Hypertension</td>
+                        <td>Chronic high blood pressure</td>
+                        <td class="status observation">Under Observation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            {
+                name: "Jessica Taylor",
+                gender: "Female",
+                age: 28,
+                profile_picture: "jassica.png",
+                date_of_birth: "1996-08-23",
+                phone_number: "(415) 555-1234",
+                emergency_contact: "(415) 555-5678",
+                insurance_type: "Sunrise Health Assurance",
+                diagnosis_history: [
+                    {
+                        month: "March",
+                        year: 2024,
+                        blood_pressure: {
+                            systolic: { value: 160, levels: "Higher than Average" },
+                            diastolic: { value: 78, levels: "Lower than Average" }
+                        },
+                        heart_rate: { value: 78, levels: "Lower than Average" },
+                        respiratory_rate: { value: 20, levels: "Normal" },
+                        temperature: { value: 98.6, levels: "Normal" }
+                    }
+                ],
+                diagnostic_list: [
+                    {
+                        name: "Hypertension",
+                        description: "Chronic high blood pressure",
+                        status: "Under Observation"
+                    }
+                ],
+                lab_results: ["Blood Tests", "CT Scans"]
+            }
+        ];
+
+        const patient = data[0];
+
+        // Profile
+        document.getElementById("pName").innerText = patient.name;
+        document.getElementById("gender").innerText = patient.gender;
+        document.getElementById("phone").innerText = patient.phone_number;
+        document.getElementById("emergency").innerText = patient.emergency_contact;
+        document.getElementById("insurance").innerText = patient.insurance_type;
+        document.getElementById("profileImg").src = patient.profile_picture;
+
+        const dob = new Date(patient.date_of_birth);
+        document.getElementById("dob").innerText = dob.toDateString();
+
+        const history = patient.diagnosis_history[0];
+
+        // BP
+        document.getElementById("systolicVal").innerText = history.blood_pressure.systolic.value;
+        document.getElementById("diastolicVal").innerText = history.blood_pressure.diastolic.value;
+
+        document.getElementById("sysLevel").innerText = history.blood_pressure.systolic.levels;
+        document.getElementById("diaLevel").innerText = history.blood_pressure.diastolic.levels;
+
+        // Cards
+        document.getElementById("respRate").innerText = history.respiratory_rate.value + " bpm";
+        document.getElementById("temp").innerText = history.temperature.value + "°F";
+        document.getElementById("heartRate").innerText = history.heart_rate.value + " bpm";
+
+        // Lab Results
+        let labHTML = "";
+        patient.lab_results.forEach(item => {
+            labHTML += `<div class="lab-row"><span>${item}</span></div>`;
+        });
+        document.getElementById("labResults").innerHTML = labHTML;
+
+        // Diagnostic List
+        let diagHTML = "";
+        patient.diagnostic_list.forEach(item => {
+            diagHTML += `
+        <tr>
+          <td>${item.name}</td>
+          <td>${item.description}</td>
+          <td>${item.status}</td>
+        </tr>
+      `;
+        });
+        document.getElementById("diagnosticList").innerHTML = diagHTML;
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('bpChart');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mar, 2024'],
+                datasets: [
+                    {
+                        label: 'Systolic',
+                        data: [160],
+                        borderColor: '#d946ef',
+                        tension: 0.4,
+                    },
+                    {
+                        label: 'Diastolic',
+                        data: [78],
+                        borderColor: '#6366f1',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        min: 60,
+                        max: 180,
+                        //   ticks: {
+                        //     stepSize: 20
+                        //   }
+                    }
+                }
+            }
+        });
+    </script>
+    </div>
+
+
+</body>
+
+</html>
